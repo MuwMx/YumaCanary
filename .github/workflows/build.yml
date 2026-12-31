@@ -144,6 +144,15 @@ jobs:
           path: ${{ env.CANARY_DIR }}/app-${{ matrix.distribution }}-mobile-${{ matrix.abi }}-canary.apk
           retention-days: 1
 
+      - name: Upload R8 mapping
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping-${{ matrix.distribution }}-${{ matrix.abi }}
+          path: app/build/outputs/mapping/*/mapping.txt
+          if-no-files-found: ignore
+
   release:
     name: Publish Canary Release
     needs: [check, build]
